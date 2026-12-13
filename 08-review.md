@@ -1,12 +1,12 @@
 # 08-review
 
-- [ ] 01. SQL: https://www.youtube.com/watch?v=mAFoROnOfHs
+- [ ] 01. SQL
 - [ ] 02. Python
 - [ ] 03. PostgreSQL & Database
 - [ ] 04. Data Modeling
 - [ ] 05. Data Warehouse
 - [ ] 06. ETL / ELT
-- [ ] 07. Git / GitHub
+- [ ] 07. Git / GitHub: https://www.youtube.com/watch?v=mAFoROnOfHs
 
 - [ ] 08. Linux / Bash
 - [ ] 09. Docker
