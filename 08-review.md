@@ -18,8 +18,8 @@
 - [ ] 14. AWS
 - [ ] 15. Apache Kafka: https://www.youtube.com/watch?v=wanQj6_-8qQ&t=19783s
       
-- [ ] 16. Apache Iceberg
-- [ ] 17. Data Quality
+- [ ] 16. Apache Iceberg: https://www.youtube.com/watch?v=Qswov0hqmsk
+- [ ] 17. Data Quality: https://www.youtube.com/watch?v=abszpYqX5lY&t=537s
 
 - [ ] 18. CI/CD
 - [ ] 19. Debezium CDC
