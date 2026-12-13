@@ -1,6 +1,6 @@
 # 08-review
 
-- [ ] 01. SQL
+- [ ] 01. SQL: https://www.youtube.com/watch?v=mAFoROnOfHs
 - [ ] 02. Python
 - [ ] 03. PostgreSQL & Database
 - [ ] 04. Data Modeling
