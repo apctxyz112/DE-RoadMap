@@ -1,6 +1,0 @@
-dbt-core==1.8.9
-dbt-snowflake==1.8.4
-dbt-adapters==1.10.4
-dbt-common==1.13.0
-snowflake-connector-python==3.12.4
-pyOpenSSL==24.3.0
