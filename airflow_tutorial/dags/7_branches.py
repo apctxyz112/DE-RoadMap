@@ -2,11 +2,11 @@ from airflow.sdk import dag, task
 
 
 @dag(
-    dag_id="parallel_tasks",
+    dag_id="branch_dags",
     schedule=None,
     catchup=False,
 )
-def parallel_tasks():
+def branch_dags():
     @task.python
     def extract_task(**kwargs):
         ti = kwargs["ti"]
@@ -14,6 +14,7 @@ def parallel_tasks():
             "api_extracted_data": [1, 2, 3, 4, 5],
             "db_extracted_data": [6, 7, 8, 9, 10],
             "s3_extracted_data": [11, 12, 13, 14, 15],
+            "weekend_flag": False,
         }
         ti.xcom_push(key="extracted_data_dicts", value=extracted_data_dicts)
         print("Extracting data....")
@@ -48,6 +49,18 @@ def parallel_tasks():
         ti.xcom_push(key="transformed_s3_data", value=transformed_s3_data)
         print("Transforming S3 data....")
 
+    # creating the decider node
+    @task.branch
+    def decide_load_task(**kwargs):
+        ti = kwargs["ti"]
+        weekend_flag = ti.xcom_pull(
+            task_ids="extract_task", key="extracted_data_dicts"
+        )["weekend_flag"]
+        if weekend_flag:
+            return "no_load_task"
+        else:
+            return "load_task"
+
     @task.python
     def load_task(**kwargs):
         ti = kwargs["ti"]
@@ -65,13 +78,24 @@ def parallel_tasks():
             f"{transformed_db_data}, {transformed_s3_data}"
         )
 
+    @task.bash
+    def no_load_task():
+        print("No data to load today. It's the weekend!")
+        return "echo 'No data to load today. It's the weekend!'"
+
     extracted = extract_task()
     transformed_api = transform_task_api()
     transformed_db = transform_task_db()
     transformed_s3 = transform_task_s3()
     loaded = load_task()
+    no_load = no_load_task()
 
-    extracted >> [transformed_api, transformed_db, transformed_s3] >> loaded
+    (
+        extracted
+        >> [transformed_api, transformed_db, transformed_s3]
+        >> decide_load_task()
+        >> [loaded, no_load]
+    )
 
 
-parallel_tasks()
+branch_dags()
