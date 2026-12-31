@@ -11,3 +11,6 @@ logs/
 .DS_Store
 .idea/
 .github/modernize/
+
+# External cloned practice repo
+jaffle_shop_duckdb/

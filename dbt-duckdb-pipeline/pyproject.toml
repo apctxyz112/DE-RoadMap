@@ -1,0 +1,21 @@
+[project]
+name = "dbt-duckdb-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "apctxyz112", email = "phongnh.data25@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "dbt>=2.0.20",
+    "dbt-core>=1.12.8",
+    "dbt-duckdb>=1.12.0",
+]
+
+[project.scripts]
+dbt-duckdb-pipeline = "dbt_duckdb_pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
